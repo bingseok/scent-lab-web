@@ -35,7 +35,7 @@
 2. 이슈: `.github/ISSUE_TEMPLATE/task.md` 형식, `gh issue create --label <접두어> --assignee @me`
 3. 브랜치: `git switch -c <접두어>/<이슈번호>-<한국어-이름> main`
 4. PR: `.github/pull_request_template.md` 형식(`Closes #이슈번호`), `gh pr create --base main --label <접두어> --assignee @me`
-5. CI(lint·build) 통과 시 워크플로가 squash 머지하고 브랜치를 지운다. 머지 후 로컬 `git switch main && git pull`, 로컬 브랜치 삭제.
+5. CI(lint·build) 통과 시 워크플로가 squash 머지하고 원격 브랜치를 지운다(저장소 설정도 머지 시 자동 삭제). 머지 후 `npm run sync`로 main 최신화와 로컬 브랜치 정리.
 
 - 접두어와 라벨: `feat` `fix` `chore` `docs` `refactor` `test` `design`. 담당자 `@me`.
 - 접두어 뒤는 모두 한국어, 명사형으로 끝낸다(`~하다`, `~했습니다` 금지).
