@@ -5,10 +5,10 @@ const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
 git("switch", "main");
 git("pull", "--prune");
-for (const line of git("branch", "-vv").split("\n")) {
-  const m = line.match(/^\s+(\S+)\s+\S+\s+\[[^\]]+: gone\]/);
-  if (m) {
-    git("branch", "-D", m[1]); // squash 머지라 -d 로는 병합 여부를 판단 못 함
-    console.log("deleted", m[1]);
+const refs = git("for-each-ref", "--format=%(refname:short)\t%(upstream:track)", "refs/heads");
+for (const [name, track] of refs.split("\n").map((l) => l.split("\t"))) {
+  if (track === "[gone]") {
+    git("branch", "-D", name); // squash 머지라 -d 로는 병합 여부를 판단 못 함
+    console.log("deleted", name);
   }
 }
