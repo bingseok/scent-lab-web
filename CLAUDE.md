@@ -32,14 +32,14 @@
 모든 코드·문서 수정은 시작 전에 이슈와 브랜치를 연다. main에 직접 커밋하지 않는다.
 
 1. `git switch main && git pull`
-2. 이슈: `.github/ISSUE_TEMPLATE/task.md` 형식, `gh issue create --label <접두어> --assignee @me`
+2. 이슈: `gh issue create --label <접두어>`
 3. 브랜치: `git switch -c <접두어>/<이슈번호>-<한국어-이름> main`
-4. PR: `.github/pull_request_template.md` 형식(`Closes #이슈번호`), `gh pr create --base main --label <접두어> --assignee @me`
+4. PR: `Closes #이슈번호` + 변경 요약, `gh pr create --base main --label <접두어>`
 5. CI(lint·build) 통과 시 워크플로가 squash 머지하고 원격 브랜치를 지운다(저장소 설정도 머지 시 자동 삭제). 머지 후 `npm run sync`로 main 최신화와 로컬 브랜치 정리.
 
-- 접두어와 라벨: `feat` `fix` `chore` `docs` `refactor` `test` `design`. 담당자 `@me`.
+- 접두어와 라벨: `feat` `fix` `chore` `docs` `refactor` `test` `design`.
 - 접두어 뒤는 모두 한국어, 명사형으로 끝낸다(`~하다`, `~했습니다` 금지).
   - 브랜치: `feat/12-유리꽃-웹-적용`
   - 커밋 제목: `feat: 유리꽃 웹 적용`
   - 이슈·PR 제목: 접두어 첫 글자 대문자. `Feat: 유리꽃 웹 적용`, `Chore: 린트 설정`
-- 이슈·PR 본문: 짧은 항목 나열, 핵심만. 설명문 금지.
+- 이슈·PR 본문: 짧은 항목 몇 줄. 체크리스트·완료 기준 불필요. 속도 우선.
