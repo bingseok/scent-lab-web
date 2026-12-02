@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    // 외부 배포물(Draco 디코더)·에셋 파이프라인 산출물
+    "public/draco/**",
+    "assets/**",
   ]),
 ]);
 
