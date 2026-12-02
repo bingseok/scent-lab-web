@@ -27,3 +27,19 @@
 
 ## 개발 절차
 첫 작업은 Plan Mode에서 문서와 기존 저장소를 검토하고, 핵심 기술 검증(이미지→GLB→웹 렌더링), 아키텍처, 단계별 작업 및 테스트 계획을 작성한다. 계획의 문제점을 스스로 검토한 뒤 제시한다. 최초 계획 승인 전 구현하지 않는다. 이후 단계별 구현·테스트·리뷰를 수행하고, 요구사항 변경은 문서에도 반영한다. Claude Code로 구현하고 Codex는 구현 후 코드 리뷰에 활용한다.
+
+## Git
+모든 코드·문서 수정은 시작 전에 이슈와 브랜치를 연다. main에 직접 커밋하지 않는다.
+
+1. `git switch main && git pull`
+2. 이슈: `.github/ISSUE_TEMPLATE/task.md` 형식, `gh issue create --label <접두어> --assignee @me`
+3. 브랜치: `git switch -c <접두어>/<이슈번호>-<한국어-이름> main`
+4. PR: `.github/pull_request_template.md` 형식(`Closes #이슈번호`), `gh pr create --base main --label <접두어> --assignee @me`
+5. CI(lint·build) 통과 시 워크플로가 squash 머지하고 브랜치를 지운다. 머지 후 로컬 `git switch main && git pull`, 로컬 브랜치 삭제.
+
+- 접두어와 라벨: `feat` `fix` `chore` `docs` `refactor` `test` `design`. 담당자 `@me`.
+- 접두어 뒤는 모두 한국어, 명사형으로 끝낸다(`~하다`, `~했습니다` 금지).
+  - 브랜치: `feat/12-유리꽃-웹-적용`
+  - 커밋 제목: `feat: 유리꽃 웹 적용`
+  - 이슈·PR 제목: 접두어 첫 글자 대문자. `Feat: 유리꽃 웹 적용`, `Chore: 린트 설정`
+- 이슈·PR 본문: 짧은 항목 나열, 핵심만. 설명문 금지.
