@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* 디자인 토큰은 1단계에서 DESIGN_SYSTEM.md 기준으로 정의한다. */
+body {
+  background: #08090b;
+  color: #eceff1;
+}
